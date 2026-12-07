@@ -1,0 +1,17 @@
+# Get network configuration
+$networkConfig = Get-NetIPConfiguration | Select-Object IPv4Address, IPv4DefaultGateway, DNSServer, InterfaceAlias
+
+# Ping tests
+$googlePing = Test-Connection -ComputerName "8.8.8.8" -Count 4 | Select-Object Address, ResponseTime
+$internalPing = Test-Connection -ComputerName "internal.server" -Count 4 | Select-Object Address, ResponseTime
+
+# Log network details and test results
+$output = "Network Configuration:`n"
+$output += ($networkConfig | Format-List | Out-String)
+$output += "`nPing Test to Google DNS:`n"
+$output += ($googlePing | Out-String)
+$output += "`nPing Test to Internal Server:`n"
+$output += ($internalPing | Out-String)
+
+$output | Out-File -FilePath "$env:USERPROFILE\Desktop\NetworkDiagnostics.txt"
+Write-Host "Network diagnostics information saved to Desktop."

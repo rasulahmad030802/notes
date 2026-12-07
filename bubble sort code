@@ -1,0 +1,21 @@
+# Massivin ölçüsünü daxil edirik
+n = int(input("Massivin ölçüsünü (n) daxil edin: "))
+
+# Massiv elementlərini daxil edirik
+a = []
+for i in range(n):
+    val = int(input(f"a[{i}] = "))
+    a.append(val)
+
+# Qabarcıq çeşidləməsi
+for i in range(1, n):
+    for j in range(0, n - i):
+        if a[j] > a[j + 1]:
+            c = a[j]
+            a[j] = a[j + 1]
+            a[j + 1] = c
+
+# Çeşidlənmiş massivi ekrana çıxarırıq
+print("Çeşidlənmiş massiv:")
+for i in range(n):
+    print(a[i], end=" ")

@@ -1,0 +1,9 @@
+Purpose: Monitors the time taken by the system to boot and the impact of startup programs.
+Usage: Helps identify systems with slow startup and problematic startup programs.
+Key Details Collected:
+    Last boot time
+    Startup programs and impact rating
+    
+Running the Script
+  Save the script as boot_info.ps1.
+  Run it in PowerShell

@@ -1,0 +1,11 @@
+Purpose: Checks system health metrics, such as CPU usage, memory usage, disk health, and overall performance.
+Usage: Identifies potential bottlenecks or performance issues. Can also be scheduled to run periodically and log results.
+Key Details Collected:
+  CPU and memory usage percentage
+  Disk usage and health status (HDD vs. SSD health)
+  Available disk space
+Event log errors (e.g., application or system errors)
+
+Running the Script
+  Save the script as storage_info.ps1.
+  Run it in PowerShell

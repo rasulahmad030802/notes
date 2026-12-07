@@ -1,0 +1,8 @@
+Linux Debian Distros error
+Unable to install all modules. See log /tmp/"your folder name"/vmware-17678.log for details. (Exit code 1)
+
+
+  git clone https://github.com/mkubecek/vmware-host-modules
+  cd vmware-host-modules
+  git checkout workstation-16.2.5     // your workstation version
+  sudo make ; sudo make install

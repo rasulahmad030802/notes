@@ -1,0 +1,24 @@
+enable secret  cisco
+!
+username admin privilege 15 secret 123456
+!
+
+
+
+
+line con 0
+line vty 0 4
+ transport input ssh
+line vty 5 15
+ transport input ssh
+
+
+aaa new-model
+
+
+
+no service password-encryption
+service unsupported-transceiver
+
+
+ntp server 172.21.97.1 source Vlan6 prefer

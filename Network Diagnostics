@@ -1,0 +1,13 @@
+Purpose: Gathers detailed network diagnostics to help troubleshoot connectivity issues.
+
+Usage: Useful for identifying network-related issues like high packet loss, slow network speeds, or DNS issues.
+
+Key Details Collected:
+  IP address, subnet mask, gateway, and DNS servers
+  Ping test results to common endpoints (e.g., Google DNS, internal server)
+  DNS resolution check
+  Network adapter status
+  
+Running the Script
+    Save the script as network_info.ps1.
+    Run it in PowerShell

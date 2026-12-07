@@ -1,0 +1,13 @@
+Installed Software Inventory Script
+
+Purpose: Lists all software installed on the system for software inventory and compliance.
+Usage: Provides help desk with an easy way to check for missing or unauthorized software.
+Key Details Collected:
+    Application name, version, installation date
+    Publisher and location
+    
+    
+    
+Running the Script
+  Save the script as install_info.ps1
+  Run it in PowerShell

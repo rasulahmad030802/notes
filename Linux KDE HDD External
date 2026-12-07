@@ -1,0 +1,3 @@
+sudo mount -t ntfs-3g /dev/sdb2 /media/hdd
+
+xdg-open /media/hdd

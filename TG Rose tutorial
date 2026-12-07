@@ -1,0 +1,8 @@
+// Originally a simple group management bot with multiple admin features, it has evolved, becoming extremely modular and simple to use.
+
+/setlang AZ   // change language
+
+/setwelcome  Salam {first}, {chatname} qrupuna xoş gəldiniz! Siz də yeniliklərdən xəbərdar ola və ya əldə etdiyiniz məlumatları kanaldakı digər yoldaşlarla bölüşə bilərsiniz. Zəhmət olmasa, kanalın konseptindən kənara çıxmayın və etik norma qaydalarına əməl edin.   // Welcome Message Set Up
+
+/goodbye off    // Disable Rose Goodbye function
+/goodbye no

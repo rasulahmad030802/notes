@@ -1,0 +1,12 @@
+#Step 1 - Checking the Current Timezone:
+timedatectl
+#Step 2 - Changing Timezone in the CentOS
+timedatectl list-timezones
+sudo timedatectl set-timezone your_time_zone
+sudo timedatectl set-timezone America/Toronto
+timedatectl
+#Step 3 - Changing Timezone by Creating a Symlink
+sudo rm -rf /etc/localtime
+sudo ln -s /usr/share/zoneinfo/America/Toronto /etc/localtime
+date
+#Output : Fri Apr  14 12:52:58 EST 2023

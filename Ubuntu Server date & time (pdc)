@@ -1,0 +1,11 @@
+sudo rm -rf /etc/localtime
+
+timedatectl list-timezones #find your timezone
+
+sudo ln -s /usr/share/zoneinfo/Asia/Baku /etc/localtime #I set for Azerbaijan
+
+date
+
+sudo apt-get install rdate
+
+sudo rdate -n <ActiveDirectory ip>
