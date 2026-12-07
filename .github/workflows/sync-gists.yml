@@ -1,0 +1,37 @@
+name: Sync Public Gists
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Import new gist files
+        run: |
+          mkdir -p /tmp/gist_sync && cd /tmp/gist_sync
+          curl -s "https://api.github.com/users/rasulahmad030802/gists?per_page=100" | \
+            grep -o '"git_pull_url": "[^"]*' | cut -d'"' -f4 | \
+            xargs -n 1 -I {} git clone -q {}
+
+          find . -mindepth 2 -type f ! -path '*/.git/*' -exec cp -n {} "$GITHUB_WORKSPACE/" \;
+          cd "$GITHUB_WORKSPACE"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [[ -n $(git status --porcelain) ]]; then
+            git add .
+            git commit -m "Add new notes and guides"
+            git push
+          else
+            echo "No new gists found."
+          fi
